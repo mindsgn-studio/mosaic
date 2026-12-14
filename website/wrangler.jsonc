@@ -7,5 +7,6 @@
     "directory": "./dist",
     // Serve index.html for client-side routes such as /components/nebula-orb.
     "not_found_handling": "single-page-application"
-  }
+  },
+  "routes": [{ "pattern": "mosaic.phumzile.studio", "custom_domain": true }]
 }
