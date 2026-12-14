@@ -4,9 +4,14 @@ Reusable **native UI components for [MyGo](https://mygo.run)**, ported from
 [reacticx](https://github.com/rit3zh/reacticx) (React Native). Pure Go, drawn on
 the GPU by MyGo's shader pipeline, no webview and no cgo.
 
-First component: **`nebula.Orb`**, a port of reacticx's
-[Nebula Orb](https://www.reacticx.com/components/nebula-orb): a sphere of
-swirling nebula colour with depth.
+Components:
+
+- **`nebula.Orb`**, a port of reacticx's
+  [Nebula Orb](https://www.reacticx.com/components/nebula-orb): a sphere of
+  swirling nebula colour with depth.
+- **`spectral.Wave`**, a port of reacticx's
+  [Spectral Wave](https://www.reacticx.com/components/spectral-wave): a rounded
+  card of sinuous, ever-moving spectral colour.
 
 ![Nebula Orb, four colours](docs/preview.png)
 
@@ -22,12 +27,13 @@ Requires **Go 1.27.3 or later** (MyGo's requirement) on macOS, Windows or Linux.
 unzip mosaic.zip && cd mosaic
 go mod tidy                       # fetches MyGo v1.0.0-beta.2 and writes go.sum
 go run ./examples/nebula-orb
+go run ./examples/spectral-wave
 ```
 
-You get a window with the orb and a control for every prop: colour presets,
-speed, turbulence, detail, contrast, edge softness and pause/resume.
+You get a window with the component and a control for every prop: colour
+presets, speed, and the rest, plus pause/resume.
 
-Run the unit tests (pure Go, no window): `go test ./nebula/orbconf/`
+Run the unit tests (pure Go, no window): `go test ./nebula/orbconf/ ./spectral/waveconf/`
 
 ## Use it in your app
 

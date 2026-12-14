@@ -4,6 +4,7 @@ Skills are short, step-by-step procedures for the jobs you repeat in this reposi
 
 | Skill | Use it when | File |
 | --- | --- | --- |
+| `use-mosaic` | You are using mosaic's components in an app: finding one, setting props, animating from signals | [`.claude/skills/use-mosaic/SKILL.md`](.claude/skills/use-mosaic/SKILL.md) |
 | `port-component` | You are porting a reacticx component to MyGo (the whole job, start to finish) | [`.claude/skills/port-component/SKILL.md`](.claude/skills/port-component/SKILL.md) |
 | `add-docs-page` | A component's Go side exists and you are writing or fixing its website entry and preview | [`.claude/skills/add-docs-page/SKILL.md`](.claude/skills/add-docs-page/SKILL.md) |
 | `deploy-website` | You are deploying the docs to Cloudflare, setting up CI, or rolling back | [`.claude/skills/deploy-website/SKILL.md`](.claude/skills/deploy-website/SKILL.md) |
