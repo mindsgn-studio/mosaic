@@ -1,0 +1,97 @@
+---
+name: use-mosaic
+description: Use mosaic's MyGo UI components in an app: find a component, call it, set its props, animate it from signals, and run its demo.
+---
+
+# Use mosaic
+
+mosaic is a Go library of native UI components for [MyGo](https://mygo.run), ported from
+[reacticx](https://github.com/rit3zh/reacticx). One Go package per component, drawn by MyGo
+(no webview, no cgo). This skill is for *using* the library; to add a component, use
+`port-component` instead.
+
+## 1. Find a component
+
+`website/src/registry/index.ts` is the single list. Each entry has the slug, the Go package,
+the Go function, the props and the reacticx origin:
+
+| Slug | Import | Function | Looks like |
+| --- | --- | --- | --- |
+| `nebula-orb` | `github.com/mindsgn-studio/mosaic/nebula` | `nebula.Orb` | a sphere of swirling nebula colour |
+| `spectral-wave` | `github.com/mindsgn-studio/mosaic/spectral` | `spectral.Wave` | a rounded card of moving spectral colour |
+
+Each package also has a `XFunc` (e.g. `nebula.OrbFunc`) that takes `func() Props` instead of
+`Props`. Read the package's doc comment (`go doc ./spectral`) and its `<x>conf` package for
+the defaults and ranges: that is the source of truth, and the website entry copies it.
+
+## 2. Call it
+
+Components build into the view being built, like `ui.Text`, and return nothing. Wrap them in
+a `ui.Row()`/`ui.Column()` to position them:
+
+```go
+import (
+	"github.com/egoist/mygo/ui"
+	"github.com/mindsgn-studio/mosaic/spectral"
+)
+
+func view() {
+	p := spectral.DefaultProps() // always start here: the zero Props is not the default
+	p.Width = 320
+	p.Height = 72
+	p.BorderRadius = 24
+	spectral.Wave(p)
+}
+
+// ...
+// Content: ui.View(view),
+```
+
+## 3. Set props
+
+- Start from `DefaultProps()`. Values outside a range are clamped by the component's
+  `Normalize`; a bad colour falls back to the default.
+- Colours are hex strings (`"#rgb"` or `"#rrggbb"`). An empty colour means "derive it" or
+  "unset" (the prop's doc comment says which).
+- Size props (`Size`, `Width`, `Height`) are **read once**, when the component is built,
+  because they set the layout. Every other prop is live.
+- Anything that animates has `Paused`, and most have `Speed`. `Paused` freezes the phase but
+  keeps the frame loop running, so resuming shows at once.
+
+## 4. Follow signals
+
+For props that change while the app runs, use `XFunc` and read signals with `Peek`:
+
+```go
+speed := ui.NewSignal(1.0)
+paused := ui.NewSignal(false)
+
+spectral.WaveFunc(func() spectral.Props {
+	p := spectral.DefaultProps()
+	p.Width = 320 // read once, as the wave is built
+	p.Speed = speed.Peek()
+	p.Paused = paused.Peek()
+	return p
+})
+
+ui.Slider(speed, 0, 4).Label("Speed")
+```
+
+## 5. Run and check
+
+```sh
+go run ./examples/<slug>     # a window with the component and a control per prop
+go test ./...                # the pure-Go cores (conf packages), no window
+make check                   # everything CI runs, including the website and e2e
+```
+
+## Pitfalls
+
+- **Shaders are GPU-only.** On a CPU renderer (a VM without a GPU, `ui.Tester`) components
+  draw a cheap still fallback instead of the full effect. Do not judge the look from a
+  headless render.
+- **DIPs, not pixels.** Sizes are in device-independent pixels; MyGo scales them.
+- **No style prop.** MyGo styles an element; wrap the component in a container and style
+  that.
+- **Reduced motion.** Animated website previews stop when the visitor prefers reduced
+  motion; on the desktop the app decides.
