@@ -1,0 +1,22 @@
+# Go
+*.test
+*.out
+/bin/
+go.work
+go.work.sum
+
+# Website
+website/node_modules/
+website/dist/
+website/.wrangler/
+website/playwright-report/
+website/test-results/
+# Built by scripts/build-demo.sh (CI builds them); keep the folder
+website/public/demo/*
+!website/public/demo/.gitkeep
+
+# OS and editors
+.DS_Store
+.idea/
+.vscode/
+*.swp

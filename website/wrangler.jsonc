@@ -1,0 +1,11 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "mygoix-docs",
+  // Set this to today's date when you create the project.
+  "compatibility_date": "2026-12-09",
+  "assets": {
+    "directory": "./dist",
+    // Serve index.html for client-side routes such as /components/nebula-orb.
+    "not_found_handling": "single-page-application"
+  }
+}

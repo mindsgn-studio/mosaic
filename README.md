@@ -33,7 +33,7 @@ Run the unit tests (pure Go, no window): `go test ./nebula/orbconf/`
 
 ```go
 import (
-	"github.com/mindsgn/mygoix/nebula"
+	"github.com/mindsgn-studio/mosaic/nebula"
 	"github.com/egoist/mygo/ui"
 )
 
@@ -195,11 +195,11 @@ you, offset `q` before the twist or swap `hash3` for a different hash.
 
 ## Module path
 
-`github.com/mindsgn/mygoix` is a placeholder (it is also `MODULE_PATH` in
+`github.com/mindsgn-studio/mygoix` is a placeholder (it is also `MODULE_PATH` in
 `website/src/registry/site.ts`, which a test checks against `go.mod`). To use your own:
 
 ```sh
-grep -rl mindsgn/mygoix . | xargs sed -i 's#github.com/mindsgn/mygoix#github.com/YOU/REPO#g'
+grep -rl mindsgn/mygoix . | xargs sed -i 's#github.com/mindsgn-studio/mygoix#github.com/YOU/REPO#g'
 ```
 
 (On macOS use `sed -i ''`.)
