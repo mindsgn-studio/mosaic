@@ -21,7 +21,7 @@ npx wrangler login               # opens a browser once
 cd .. && make deploy             # demos, build, wrangler deploy
 ```
 
-`make deploy` builds the WebAssembly demos (needs Go), builds the site, and deploys. The first run creates the Worker named in `wrangler.jsonc` (`mygoix-docs`) and prints its `*.workers.dev` URL. Set `compatibility_date` to the day you create the project.
+`make deploy` builds the WebAssembly demos (needs Go), builds the site, and deploys. The first run creates the Worker named in `wrangler.jsonc` (`mosaic-docs`) and prints its `*.workers.dev` URL. Set `compatibility_date` to the day you create the project.
 
 No Go on this machine? `cd website && npm run deploy` deploys without the real MyGo demos; the "MyGo (WebAssembly)" tab then says it isn't built.
 

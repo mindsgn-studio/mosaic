@@ -13,7 +13,7 @@ function Item({ to, children }: { to: string; children: string }) {
 export function Sidebar() {
   return (
     <nav className="sidebar" aria-label="Documentation">
-      <Link to="/" className="brand"><span className="brand-dot" />mygoix</Link>
+      <Link to="/" className="brand"><span className="brand-dot" />mosaic</Link>
       <h4>Getting started</h4>
       <Item to="/">Introduction</Item>
       <Item to="/installation">Installation</Item>

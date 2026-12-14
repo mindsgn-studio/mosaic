@@ -1,6 +1,6 @@
 SHELL := /bin/sh
 .DEFAULT_GOAL := help
-.PHONY: fmt-check help setup dev check fmt vet test test-go test-web test-tools e2e demos build deploy new-component
+.PHONY: fmt-check help setup dev check fmt vet test test-go test-web test-tools e2e demos build deploy version new-component
 
 help: ## List the targets
 	@grep -E '^[a-z0-9-]+:.*##' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  %-16s %s\n", $$1, $$2}'
@@ -45,6 +45,9 @@ fmt-check:
 
 deploy: build ## Build everything and deploy to Cloudflare
 	cd website && npx wrangler deploy
+
+version: ## Print the current version
+	@cat VERSION
 
 new-component: ## Scaffold one: make new-component ARGS='ripple --package ripple --func Ripple --title "Ripple" --origin-url https://...'
 	node tools/new-component.mjs $(ARGS)

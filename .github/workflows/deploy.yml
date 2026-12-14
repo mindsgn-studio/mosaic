@@ -1,13 +1,25 @@
 name: Deploy docs
 
 # Builds every example to WebAssembly, builds the website, and deploys it to
-# Cloudflare Workers (static assets). Needs two repository secrets:
+# Cloudflare Workers (static assets) at https://mosaic.phumzile.studio.
+#
+# Runs only after the CI workflow succeeds on main (or by hand from the Actions
+# tab). Needs two repository secrets:
 #   CLOUDFLARE_API_TOKEN   a token made from the "Edit Cloudflare Workers" template
 #   CLOUDFLARE_ACCOUNT_ID  your account id (Workers & Pages, right-hand side)
+#
+# If this repository is also connected to Cloudflare Workers Builds (the
+# Cloudflare GitHub app), that integration deploys on its own. Keep one of the
+# two: remove the push trigger here, or disconnect the build in the dashboard.
 on:
-  push:
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
     branches: [main]
   workflow_dispatch:
+
+permissions:
+  contents: read
 
 concurrency:
   group: deploy
@@ -16,20 +28,26 @@ concurrency:
 jobs:
   deploy:
     runs-on: ubuntu-latest
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
       - uses: actions/setup-go@v5
         with:
           go-version-file: go.mod
+          cache: true
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+          cache: npm
+          cache-dependency-path: website/package-lock.json
       - name: Build the MyGo demos (WebAssembly)
         run: sh scripts/build-demo.sh --all
       - name: Install and build the website
         working-directory: website
         run: |
-          if [ -f package-lock.json ]; then npm ci; else npm install; fi
+          npm ci
           npm run build
       - name: Deploy to Cloudflare
         uses: cloudflare/wrangler-action@v3

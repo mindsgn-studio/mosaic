@@ -7,7 +7,7 @@ import { MODULE_PATH } from "../registry/site";
 import type { ComponentDef } from "../registry/types";
 
 export function ComponentPage({ def }: { def: ComponentDef }) {
-  usePageTitle(`${def.title} · mygoix`);
+  usePageTitle(`${def.title} · mosaic`);
   const staticUsage = `import "${goImport(def)}"
 
 func view() {

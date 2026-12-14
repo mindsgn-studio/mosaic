@@ -1,7 +1,7 @@
 import { Link, usePageTitle } from "../lib/router";
 
 export function NotFound({ path }: { path: string }) {
-  usePageTitle("Not found · mygoix");
+  usePageTitle("Not found · mosaic");
   return (
     <>
       <h1>Page not found</h1>

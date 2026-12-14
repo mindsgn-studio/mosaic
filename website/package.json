@@ -1,10 +1,12 @@
 {
-  "name": "mygoix-website",
+  "name": "mosaic-website",
   "private": true,
-  "version": "0.0.0",
+  "version": "0.1.0",
   "type": "module",
-  "description": "Docs website for mygoix, deployed to Cloudflare Workers (static assets).",
-  "engines": { "node": ">=22" },
+  "description": "Docs website for mosaic, deployed to Cloudflare Workers (static assets).",
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
     "dev": "vite",
     "typecheck": "tsc --noEmit",

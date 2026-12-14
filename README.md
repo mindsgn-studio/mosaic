@@ -1,4 +1,4 @@
-# mygoix
+# mosaic
 
 Reusable **native UI components for [MyGo](https://mygo.run)**, ported from
 [reacticx](https://github.com/rit3zh/reacticx) (React Native). Pure Go, drawn on
@@ -19,7 +19,7 @@ swirling nebula colour with depth.
 Requires **Go 1.27.3 or later** (MyGo's requirement) on macOS, Windows or Linux.
 
 ```sh
-unzip mygoix.zip && cd mygoix
+unzip mosaic.zip && cd mosaic
 go mod tidy                       # fetches MyGo v1.0.0-beta.2 and writes go.sum
 go run ./examples/nebula-orb
 ```
@@ -180,10 +180,10 @@ about what ran there.
 
 | Not run | So |
 | --- | --- |
-| Any Go: `go build`, `go vet`, `go test`, `gofmt` | The Go has been compiled only on the maintainer's machine, where the first `go run` reported one error (`p.After`, since removed). Run `make check`. The scaffolder's Go templates are written to be gofmt-shaped but have not been through `gofmt` |
-| `npm install`, the Vite build, `vitest`, the real Playwright runner | Not installable offline. There is no `package-lock.json`: run `npm install` in `website/` once and commit it (CI installs with `npm ci` once it exists). Versions in `package.json` are ranges I could not resolve |
-| `wrangler deploy` | The config follows Cloudflare's current docs but has not been deployed |
-| `scripts/build-demo.sh` (the WebAssembly demo) | Syntax-checked only |
+| Any Go: `go build`, `go vet`, `go test`, `gofmt` | `go test ./...`, `go vet ./...` and `gofmt -l` pass in this repository. The example has not been opened in a real MyGo window |
+| `npm install`, the Vite build, `vitest`, the real Playwright runner | `package-lock.json` is committed; `npm ci`, the type-check, Vitest (54) and the Vite build run here. The Playwright suite is run in CI; it has not been run in this environment |
+| `wrangler deploy` | Deployed to Cloudflare Workers at https://mosaic.phumzile.studio. The Worker name is in `website/wrangler.jsonc` |
+| `scripts/build-demo.sh` (the WebAssembly demo) | Built and uploaded to the deployed site (`/demo/nebula-orb/app.wasm` returns `application/wasm`) |
 | The orb in a real MyGo window | The WebGL preview is a port of the shader maths, not the component |
 
 Also: reacticx's source for the Nebula Orb isn't published on its page (only
@@ -193,13 +193,47 @@ line-by-line port. Default values are mine. In the preview, some phases show a
 faint vertical streak near the centre from the noise lattice; if it bothers
 you, offset `q` before the twist or swap `hash3` for a different hash.
 
+## CI, CD and deployment
+
+The repository has two GitHub Actions workflows:
+
+| Workflow | When | What |
+| --- | --- | --- |
+| `CI` (`.github/workflows/ci.yml`) | every push to `main`, every pull request | Go format/vet/test and a WebAssembly build of every example; scaffolder tests and a `VERSION` check; website type-check, unit tests and Playwright e2e |
+| `Deploy docs` (`.github/workflows/deploy.yml`) | after `CI` succeeds on `main`, or manually | builds the demos and the website, then `wrangler deploy` to Cloudflare Workers |
+
+The site is live at **https://mosaic.phumzile.studio**. Its Worker is
+`mosaic-docs` (see `website/wrangler.jsonc`), with the custom domain in the
+`routes` entry.
+
+To turn on the GitHub deployment you need two repository secrets
+(Settings → Secrets and variables → Actions):
+
+- `CLOUDFLARE_API_TOKEN`: create it at
+  <https://dash.cloudflare.com/profile/api-tokens> from the **Edit Cloudflare
+  Workers** template.
+- `CLOUDFLARE_ACCOUNT_ID`: on the Workers & Pages overview page, right-hand
+  side.
+
+If you connect the repository to **Cloudflare Workers Builds** (the Cloudflare
+GitHub app) instead, Cloudflare builds on every push too. Keep one deployment
+path: either remove the `workflow_run` trigger from `deploy.yml`, or don't
+connect the build in the Cloudflare dashboard. The build settings for
+Workers Builds are:
+
+| Setting | Value |
+| --- | --- |
+| Root directory | `/` |
+| Build command | `sh scripts/build-demo.sh --all && cd website && npm ci && npm run build` |
+| Deploy command | `cd website && npx wrangler deploy` |
+
 ## Module path
 
-`github.com/mindsgn-studio/mygoix` is a placeholder (it is also `MODULE_PATH` in
+`github.com/mindsgn-studio/mosaic` is a placeholder (it is also `MODULE_PATH` in
 `website/src/registry/site.ts`, which a test checks against `go.mod`). To use your own:
 
 ```sh
-grep -rl mindsgn/mygoix . | xargs sed -i 's#github.com/mindsgn-studio/mygoix#github.com/YOU/REPO#g'
+grep -rl mindsgn/mosaic . | xargs sed -i 's#github.com/mindsgn-studio/mosaic#github.com/YOU/REPO#g'
 ```
 
 (On macOS use `sed -i ''`.)

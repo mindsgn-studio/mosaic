@@ -11,7 +11,7 @@ const repo = fileURLToPath(new URL("..", import.meta.url));
 const opts = { slug: "ripple-wave", pkg: "ripple", func: "Ripple", title: "Ripple Wave", originUrl: "https://www.reacticx.com/components/ripple-wave" };
 
 function tmpRepo() {
-  const root = mkdtempSync(join(tmpdir(), "mygoix-"));
+  const root = mkdtempSync(join(tmpdir(), "mosaic-"));
   writeFileSync(join(root, "go.mod"), "module example.com/lib\n\ngo 1.27.3\n");
   mkdirSync(join(root, "website/src/registry"), { recursive: true });
   writeFileSync(join(root, "website/src/registry/index.ts"), readFileSync(join(repo, "website/src/registry/index.ts"), "utf8"));

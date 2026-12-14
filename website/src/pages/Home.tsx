@@ -11,14 +11,14 @@ function Thumb({ def, size, className }: { def: ComponentDef; size: number; clas
 }
 
 export function Home() {
-  usePageTitle("mygoix: native UI components for MyGo");
+  usePageTitle("mosaic: native UI components for MyGo");
   const hero = components[0];
   return (
     <>
       <div className="hero">
         {hero && <Thumb def={hero} size={220} className="orbwrap" />}
         <div className="text">
-          <h1>mygoix</h1>
+          <h1>mosaic</h1>
           <p className="lead">
             Native UI components for <a href="https://mygo.run">MyGo</a>, ported from{" "}
             <a href="https://www.reacticx.com">reacticx</a>. Pure Go, drawn on the GPU, no webview.
@@ -30,7 +30,7 @@ export function Home() {
 
       <h2>What it is</h2>
       <p>
-        reacticx is a library of React Native components you copy into your app. mygoix is the same idea for Go: components for
+        reacticx is a library of React Native components you copy into your app. mosaic is the same idea for Go: components for
         MyGo's native UI that you import as a normal Go module. Shaders that were Skia in React Native are MyGo shaders here, so
         effects run on the GPU in a window of a few megabytes.
       </p>
@@ -48,7 +48,7 @@ export function Home() {
 
       <h2>Status</h2>
       <div className="callout warn">
-        mygoix targets MyGo <code>{MYGO_VERSION}</code>, which is itself a beta. Expect the API to move until both settle.
+        mosaic targets MyGo <code>{MYGO_VERSION}</code>, which is itself a beta. Expect the API to move until both settle.
       </div>
     </>
   );

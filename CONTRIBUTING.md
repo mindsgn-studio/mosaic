@@ -1,6 +1,6 @@
-# Contributing to mygoix
+# Contributing to mosaic
 
-Thank you for helping. mygoix is a library of native UI components for [MyGo](https://mygo.run), ported from [reacticx](https://github.com/rit3zh/reacticx), and a docs website for them. The aim is that anyone can take a component, and that adding another is a small, well-lit job.
+Thank you for helping. mosaic is a library of native UI components for [MyGo](https://mygo.run), ported from [reacticx](https://github.com/rit3zh/reacticx), and a docs website for them. The aim is that anyone can take a component, and that adding another is a small, well-lit job.
 
 ## Ways to help
 
@@ -58,7 +58,7 @@ make check        # everything CI runs
 
 ## Licence and attribution
 
-mygoix is MIT licensed, and so is reacticx (© rit3zh). A port is an **independent reimplementation**: read the original's props, defaults and look, and write your own code. Do not paste reacticx source. Link the original component in the docs (`origin` in the registry) and in the package comment. If you couldn't read the source and matched only the documented props and the look, say that.
+mosaic is MIT licensed, and so is reacticx (© rit3zh). A port is an **independent reimplementation**: read the original's props, defaults and look, and write your own code. Do not paste reacticx source. Link the original component in the docs (`origin` in the registry) and in the package comment. If you couldn't read the source and matched only the documented props and the look, say that.
 
 ## Review
 

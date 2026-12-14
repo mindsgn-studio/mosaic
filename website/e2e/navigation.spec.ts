@@ -6,7 +6,7 @@ test.describe("navigation", () => {
     const errors = trackErrors(page);
     await page.goto("/");
     await expect(page).toHaveTitle(/mosaic/);
-    await expect(page.getByRole("heading", { level: 1 })).toHaveText("mygoix");
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("mosaic");
     await expect(page.getByTestId("gallery").getByRole("link")).not.toHaveCount(0);
     expect(errors).toEqual([]);
   });
@@ -39,14 +39,14 @@ test.describe("navigation", () => {
     await expect(page).toHaveURL(/\/installation$/);
     await page.goBack();
     await expect(page).toHaveURL(/\/$/);
-    await expect(page.getByRole("heading", { level: 1 })).toHaveText("mygoix");
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("mosaic");
   });
 
   test("an unknown route shows the not-found page, with a way home", async ({ page }) => {
     await page.goto("/components/does-not-exist");
     await expect(page.getByRole("heading", { level: 1 })).toHaveText("Page not found");
     await page.getByRole("link", { name: "Back to the introduction" }).click();
-    await expect(page.getByRole("heading", { level: 1 })).toHaveText("mygoix");
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("mosaic");
   });
 
   test("code blocks copy to the clipboard", async ({ page }) => {

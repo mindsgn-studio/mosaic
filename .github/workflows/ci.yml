@@ -4,6 +4,10 @@ on:
   push:
     branches: [main]
   pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
 
 concurrency:
   group: ci-${{ github.ref }}
@@ -18,6 +22,7 @@ jobs:
       - uses: actions/setup-go@v5
         with:
           go-version-file: go.mod
+          cache: true
       - name: gofmt
         run: |
           unformatted="$(gofmt -l .)"
@@ -31,7 +36,7 @@ jobs:
           done
 
   tools:
-    name: Scaffolder
+    name: Scaffolder and version
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -39,6 +44,12 @@ jobs:
         with:
           node-version: 22
       - run: node --test "tools/*.test.mjs"
+      - name: VERSION matches website/package.json
+        run: |
+          test "$(cat VERSION)" = "$(node -p "require('./website/package.json').version")" || {
+            echo "VERSION is $(cat VERSION) but website/package.json is $(node -p "require('./website/package.json').version")";
+            exit 1;
+          }
 
   web:
     name: Website
@@ -51,12 +62,10 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-          # Once package-lock.json is committed, add:
-          #   cache: npm
-          #   cache-dependency-path: website/package-lock.json
+          cache: npm
+          cache-dependency-path: website/package-lock.json
       - name: Install
-        run: |
-          if [ -f package-lock.json ]; then npm ci; else npm install; fi
+        run: npm ci
       - run: npm run typecheck
       - run: npm test
       - name: Install the browser

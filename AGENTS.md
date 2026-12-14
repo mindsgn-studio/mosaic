@@ -2,7 +2,7 @@
 
 Rules for AI coding agents (and a fast orientation for people). Claude Code reads this through `CLAUDE.md`; other agents read it directly.
 
-**mygoix** is a library of native UI components for [MyGo](https://mygo.run) (Go), ported from [reacticx](https://github.com/rit3zh/reacticx) (React Native), plus the website that documents them.
+**mosaic** is a library of native UI components for [MyGo](https://mygo.run) (Go), ported from [reacticx](https://github.com/rit3zh/reacticx) (React Native), plus the website that documents them.
 
 ## Map
 
@@ -46,9 +46,24 @@ make deploy          # build and deploy to Cloudflare
 11. **Formatting:** `gofmt` for Go (tabs), 2 spaces elsewhere (`.editorconfig`). TypeScript is `strict`, with unused locals and parameters as errors.
 12. **Commits:** [Conventional Commits](https://www.conventionalcommits.org) (`feat(ripple): add Ripple`, `fix(nebula): ...`, `docs:`, `test:`, `chore:`).
 
+## Always (every change)
+
+These are not optional. If one cannot be done, say so and why before finishing.
+
+1. **Check out the branch first.** `git checkout <branch>` before touching a file, and never commit to a branch you did not intend. Use `main` only when the user asked for a direct push; otherwise work on a topic branch.
+2. **Write unit tests** for the behaviour you add or change (Go `*_test.go`, Vitest for the website, `node --test` for the scaffolder).
+3. **Write end-to-end tests** for anything a user can see or click: extend `website/e2e/` (Playwright), or add a runnable `examples/<slug>/` for a component.
+4. **Test before you claim anything.** Run the narrowest target and then `make check` when you can. The Playwright browser is optional locally (`CHROMIUM_PATH`); say when you skipped it.
+5. **Update the version.** Bump `VERSION` and `website/package.json` (`version`) in the same change: patch for a fix, minor for a component or feature, major for a breaking API change.
+6. **Commit** with [Conventional Commits](https://www.conventionalcommits.org), one logical change per commit.
+7. **Push** the branch (`git push -u origin <branch>`) or `main` when the user asked for it, and say where it went.
+
 ## Definition of done
 
 - [ ] `make check` passes, or you listed exactly what you couldn't run.
+- [ ] Unit tests and end-to-end tests cover the change.
+- [ ] `VERSION` and `website/package.json` are bumped.
+- [ ] The branch is committed and pushed.
 - [ ] A new component has: Go package + conf package + tests, `examples/<slug>/`, a registry entry with a real `Preview`, and passes the drift tests.
 - [ ] The docs page reads well: summary, props table, usage, notes.
 - [ ] You ran the example in a real window, or you said you didn't.
