@@ -1,0 +1,210 @@
+# mygoix
+
+Reusable **native UI components for [MyGo](https://mygo.run)**, ported from
+[reacticx](https://github.com/rit3zh/reacticx) (React Native). Pure Go, drawn on
+the GPU by MyGo's shader pipeline, no webview and no cgo.
+
+First component: **`nebula.Orb`**, a port of reacticx's
+[Nebula Orb](https://www.reacticx.com/components/nebula-orb): a sphere of
+swirling nebula colour with depth.
+
+![Nebula Orb, four colours](docs/preview.png)
+
+> The preview is an **approximate numpy render of the same shader maths**
+> (`docs/preview_render.py`), not a screenshot of a MyGo window. Your real
+> render should look like it, but it is not pixel-identical.
+
+## Run the demo
+
+Requires **Go 1.27.3 or later** (MyGo's requirement) on macOS, Windows or Linux.
+
+```sh
+unzip mygoix.zip && cd mygoix
+go mod tidy                       # fetches MyGo v1.0.0-beta.2 and writes go.sum
+go run ./examples/nebula-orb
+```
+
+You get a window with the orb and a control for every prop: colour presets,
+speed, turbulence, detail, contrast, edge softness and pause/resume.
+
+Run the unit tests (pure Go, no window): `go test ./nebula/orbconf/`
+
+## Use it in your app
+
+```go
+import (
+	"github.com/mindsgn/mygoix/nebula"
+	"github.com/egoist/mygo/ui"
+)
+
+func view() {
+	p := nebula.DefaultProps() // start here: the zero Props is not the default look
+	p.Size = 260
+	p.Color = "#1a73f2"
+	nebula.Orb(p)
+}
+```
+
+Props that change while the app runs (signals): give `OrbFunc` a function. It
+runs for every frame the orb draws, so read signals with `Peek`:
+
+```go
+speed := ui.NewSignal(1.0)
+paused := ui.NewSignal(false)
+
+nebula.OrbFunc(func() nebula.Props {
+	p := nebula.DefaultProps()
+	p.Size = 260
+	p.Speed = speed.Peek()
+	p.Paused = paused.Peek()
+	return p
+})
+```
+
+`Orb` and `OrbFunc` build into the view being built, like `ui.Text`. They
+return nothing, so wrap them in a `ui.Row()`/`ui.Column()` to position them.
+
+## Docs website
+
+`website/` is a React + Vite site, deployed to Cloudflare Workers (static
+assets). It is built from one list, `website/src/registry/index.ts`: every
+component in it gets a sidebar link, a gallery card, a page at
+`/components/<slug>`, a playground with a control for each prop, a props table
+and the Go that the controls produce.
+
+```sh
+make setup      # go mod tidy + npm install
+make dev        # http://localhost:5173, live reload
+make deploy     # demos + build + wrangler deploy (see .claude/skills/deploy-website)
+```
+
+The orb renders in the page two ways, in tabs:
+
+- **WebGL preview**: a GLSL port of the same shader maths
+  (`website/src/registry/nebula-orb/`), with the same defaults and ranges. It is
+  a port, not the MyGo component.
+- **MyGo (WebAssembly)**: the real component. MyGo compiles native UI to
+  WebAssembly and draws it with WebGL 2, so `examples/<slug>` runs in the page
+  unchanged. Build it with `sh scripts/build-demo.sh <slug>` (or `--all`);
+  until then the tab says it isn't built. Expect roughly 8 to 10 MB of
+  WebAssembly per demo (MyGo's own figures), so the tab loads it only when
+  opened.
+
+## Adding a component
+
+```sh
+make new-component ARGS='ripple --package ripple --func Ripple --title "Ripple" --origin-url https://www.reacticx.com/components/ripple'
+```
+
+That writes, and registers, a placeholder that already passes every test:
+
+| Written | What it is |
+| --- | --- |
+| `ripple/ripple.go`, `ripple/rippleconf/` | the Go package, and its pure-Go props, defaults and clamping, with tests |
+| `examples/ripple/main.go` | a runnable demo (also what the WebAssembly tab builds) |
+| `website/src/registry/ripple/` | the docs entry and a placeholder preview |
+| a line in `website/src/registry/index.ts` | the registration |
+
+Then follow `.claude/skills/port-component/SKILL.md` and
+`.claude/skills/add-docs-page/SKILL.md` to make it the real thing. One name, the
+**slug**, is the route, the example directory and the demo directory.
+
+## Project rules
+
+- [`CONTRIBUTING.md`](CONTRIBUTING.md): how to contribute, standards, review.
+- [`AGENTS.md`](AGENTS.md): rules for AI coding agents (`CLAUDE.md` points at it).
+- [`SKILLS.md`](SKILLS.md): step-by-step procedures: `port-component`,
+  `add-docs-page`, `deploy-website`, `verify-changes`.
+
+## Tests
+
+| Command | Covers |
+| --- | --- |
+| `go test ./...` | the pure-Go cores (`nebula/orbconf`, `internal/kit`) |
+| `cd website && npm test` | unit tests, **drift tests** (the registry against the Go source: field names, types, defaults, ranges), and server-rendered pages |
+| `node --test "tools/*.test.mjs"` | the scaffolder |
+| `cd website && npm run e2e` | Playwright in Chromium: the orb draws, animates, pauses; controls change the picture and the Go; navigation; deep links; the not-found page; copy; the WebAssembly tab; reduced motion. A data-driven test visits every registered component, so new ones are covered with no edit |
+| `make check` | everything above, as CI runs it (`.github/workflows/ci.yml`) |
+
+## Props
+
+Same names and meaning as reacticx's `NebulaOrb`. Values outside a range are
+clamped; a bad colour falls back to the default.
+
+| Prop | Type | Default | Range | Meaning |
+| --- | --- | --- | --- | --- |
+| `Size` | `float32` | `200` | 0 to 4096 | Width and height in DIPs. **Read once**, at build, as it sets the layout. |
+| `Color` | `string` | `#1a73f2` | `#rgb`, `#rrggbb` | Base colour of the cloud. |
+| `HighlightColor` | `string` | `""` | same | Bright wisps. Empty derives it by lightening `Color`. |
+| `Speed` | `float64` | `1` | 0 to 10 | Animation speed. Changing it never makes the orb jump. |
+| `Turbulence` | `float64` | `1` | 0 to 3 | How hard the noise is warped; also the swirl. |
+| `Detail` | `float64` | `4` | 1 to 6 | Noise octaves. Fractions fade the next octave in smoothly. |
+| `Contrast` | `float64` | `1.5` | 0.2 to 4 | Contrast of the cloud pattern. |
+| `EdgeSoftness` | `float64` | `0.08` | 0 to 1 | Feather of the rim, as a fraction of the radius. Always at least ~1.5 px, so the edge is anti-aliased. |
+| `Paused` | `bool` | `false` | | Freezes the animation. The frame loop keeps running (resuming shows at once), so a paused orb still costs a little GPU time. |
+
+reacticx's `style` prop has no equivalent: MyGo styles an element, and the orb
+is built without handing one back. Wrap it in a container and style that.
+
+## How it works
+
+- `nebula/shader.go`: the orb is one fragment shader in MyGo's shader language
+  (Go syntax, forked from Ebitengine's Kage). Per pixel: a sphere normal, the
+  sphere spun about its vertical axis and twisted about the view axis,
+  **domain-warped fractal value noise** (three `fbm` lookups) mapped through
+  the contrast onto dark → `Color` → `HighlightColor`, then a light, an
+  atmosphere on the limb and a soft glint. Output is premultiplied.
+- `nebula/nebula.go`: the component. A `ui.Box` sized by `Size` whose `Draw`
+  runs the shader with the current props and calls `p.AnimationFrame()` while
+  it moves, so MyGo draws frames only while the orb animates.
+- `nebula/orbconf`: props, defaults, clamping, hex parsing and the animation
+  clock, with no MyGo import so it is testable with plain `go test`.
+- **CPU fallback.** MyGo's CPU renderer (and `ui.Tester`) runs shaders
+  interpreted, seconds for a window. When `p.Accelerated()` is false the orb
+  draws a plain lit sphere once (no noise, no animation) instead.
+- **No time jumps.** The clock advances by `elapsed × Speed`, stands still
+  while paused, and counts a stalled frame (a hidden window) for at most
+  100 ms.
+
+## What is verified, and what is not
+
+The authoring environment had **no Go toolchain and no network**, so be exact
+about what ran there.
+
+| Ran, and passed | How |
+| --- | --- |
+| Website unit tests (50+) and the **drift tests** against `nebula/orbconf/orbconf.go` | the real test files, run through a small stand-in for Vitest; I broke a Go default and a Go range on purpose and they failed, then restored them |
+| Website type-check | TypeScript 6, `strict`, with loose stand-ins for the React types |
+| End-to-end specs (18), in real Chromium with software WebGL 2 | the real spec files and the real Playwright library, run through a small stand-in for `@playwright/test`'s runner, against an esbuild build of the site. I broke the shader on purpose and 6 specs failed with the GLSL compile error |
+| Scaffolder tests (8), and a scaffolded second component | `node --test`; the scaffold added a component with no edits and unit tests, type-check and e2e all stayed green |
+
+| Not run | So |
+| --- | --- |
+| Any Go: `go build`, `go vet`, `go test`, `gofmt` | The Go has been compiled only on the maintainer's machine, where the first `go run` reported one error (`p.After`, since removed). Run `make check`. The scaffolder's Go templates are written to be gofmt-shaped but have not been through `gofmt` |
+| `npm install`, the Vite build, `vitest`, the real Playwright runner | Not installable offline. There is no `package-lock.json`: run `npm install` in `website/` once and commit it (CI installs with `npm ci` once it exists). Versions in `package.json` are ranges I could not resolve |
+| `wrangler deploy` | The config follows Cloudflare's current docs but has not been deployed |
+| `scripts/build-demo.sh` (the WebAssembly demo) | Syntax-checked only |
+| The orb in a real MyGo window | The WebGL preview is a port of the shader maths, not the component |
+
+Also: reacticx's source for the Nebula Orb isn't published on its page (only
+the props), so the orb is a **new implementation matched to the documented
+props and the "swirling nebula colour and depth" description**, not a
+line-by-line port. Default values are mine. In the preview, some phases show a
+faint vertical streak near the centre from the noise lattice; if it bothers
+you, offset `q` before the twist or swap `hash3` for a different hash.
+
+## Module path
+
+`github.com/mindsgn/mygoix` is a placeholder (it is also `MODULE_PATH` in
+`website/src/registry/site.ts`, which a test checks against `go.mod`). To use your own:
+
+```sh
+grep -rl mindsgn/mygoix . | xargs sed -i 's#github.com/mindsgn/mygoix#github.com/YOU/REPO#g'
+```
+
+(On macOS use `sed -i ''`.)
+
+## Licence
+
+MIT. reacticx is MIT © rit3zh; this is an independent reimplementation for
+MyGo that shares its prop names, not its code.
