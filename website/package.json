@@ -1,7 +1,7 @@
 {
   "name": "mosaic-website",
   "private": true,
-  "version": "0.2.0",
+  "version": "0.2.1",
   "type": "module",
   "description": "Docs website for mosaic, deployed to Cloudflare Workers (static assets).",
   "engines": {
@@ -17,7 +17,8 @@
     "e2e": "playwright test",
     "check": "npm run typecheck && npm run test && npm run build",
     "deploy": "npm run build && wrangler deploy",
-    "preview:cf": "npm run build && wrangler dev"
+    "preview:cf": "npm run build && wrangler dev",
+    "prepare": "npm run build"
   },
   "dependencies": {
     "react": "^19.2.0",
