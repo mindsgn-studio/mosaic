@@ -23,6 +23,13 @@ describe("pages", () => {
     expect(html).toContain(`go get ${MODULE_PATH}@latest`);
   });
 
+  it("renders the skills page with how to install one", () => {
+    const html = page("/skills");
+    expect(html).toContain("<h1>Skills</h1>");
+    expect(html).toContain(".claude/skills");
+    expect(html).toContain("use-mosaic");
+  });
+
   it.each(components.map((c): [string, ComponentDef] => [c.slug, c]))("renders the page of %s", (_s, def) => {
     const html = page(`/components/${def.slug}`);
     expect(html).toContain(`<h1>${def.title}</h1>`);

@@ -28,6 +28,17 @@ test.describe("navigation", () => {
     await expect(nav.getByRole("link", { name: "Introduction" })).not.toHaveAttribute("aria-current", "page");
   });
 
+  test("the skills page explains installing and using a skill", async ({ page }) => {
+    const errors = trackErrors(page);
+    await page.goto("/skills");
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Skills");
+    const nav = page.getByRole("navigation", { name: "Documentation" });
+    await expect(nav.getByRole("link", { name: "Skills" })).toHaveAttribute("aria-current", "page");
+    await expect(page.getByRole("heading", { name: "Install" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Use" })).toBeVisible();
+    expect(errors).toEqual([]);
+  });
+
   test("a deep link loads directly (the host falls back to index.html)", async ({ page }) => {
     await page.goto("/components/nebula-orb");
     await expect(page.getByRole("heading", { level: 1 })).toHaveText("Nebula Orb");
