@@ -3,6 +3,7 @@ import { nebulaOrb } from "./nebula-orb";
 import { spectralWave } from "./spectral-wave";
 import { aurora } from "./aurora";
 import { unstableOrb } from "./unstable-orb";
+import { chromeBackdrop } from "./chrome-backdrop";
 import { chromaRing } from "./chroma-ring";
 // <components:imports> (tools/new-component.mjs adds a line above this marker)
 
@@ -12,6 +13,7 @@ export const components: ComponentDef[] = [
   spectralWave,
   aurora,
   unstableOrb,
+  chromeBackdrop,
   chromaRing,
   // <components:list> (tools/new-component.mjs adds a line above this marker)
 ];
