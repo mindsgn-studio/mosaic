@@ -12,6 +12,9 @@ Components:
 - **`spectral.Wave`**, a port of reacticx's
   [Spectral Wave](https://www.reacticx.com/components/spectral-wave): a rounded
   card of sinuous, ever-moving spectral colour.
+- **`unstable.Orb`**, a port of reacticx's
+  [Unstable Orb](https://www.reacticx.com/components/unstable_orb): a soft,
+  drifting orb of three hue-shiftable colours, distorted by noise.
 
 ![Nebula Orb, four colours](docs/preview.png)
 
@@ -28,12 +31,13 @@ unzip mosaic.zip && cd mosaic
 go mod tidy                       # fetches MyGo v1.0.0-beta.2 and writes go.sum
 go run ./examples/nebula-orb
 go run ./examples/spectral-wave
+go run ./examples/unstable-orb
 ```
 
 You get a window with the component and a control for every prop: colour
 presets, speed, and the rest, plus pause/resume.
 
-Run the unit tests (pure Go, no window): `go test ./nebula/orbconf/ ./spectral/waveconf/`
+Run the unit tests (pure Go, no window): `go test ./nebula/orbconf/ ./spectral/waveconf/ ./unstable/unstableconf/`
 
 ## Use it in your app
 
