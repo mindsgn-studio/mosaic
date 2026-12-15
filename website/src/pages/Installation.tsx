@@ -1,5 +1,5 @@
 import { CodeBlock } from "../components/CodeBlock";
-import { usePageTitle } from "../lib/router";
+import { Link, usePageTitle } from "../lib/router";
 import { GO_VERSION, MODULE_PATH, MYGO_VERSION } from "../registry/site";
 
 const APP = `package main
@@ -73,6 +73,11 @@ export function Installation() {
 
       <h2>Updating</h2>
       <CodeBlock code={`go get -u ${MODULE_PATH}\ngo mod tidy`} />
+
+      <h2>Using an AI agent?</h2>
+      <p>
+        See <Link to="/skills">Skills</Link> for the step-by-step procedures an agent can follow, and how to install them.
+      </p>
     </>
   );
 }

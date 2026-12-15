@@ -5,6 +5,7 @@ import { ComponentPage } from "./pages/ComponentPage";
 import { Home } from "./pages/Home";
 import { Installation } from "./pages/Installation";
 import { NotFound } from "./pages/NotFound";
+import { Skills } from "./pages/Skills";
 
 export function App() {
   const { path } = useRouter();
@@ -14,6 +15,7 @@ export function App() {
     <Layout>
       {path === "/" ? <Home />
         : path === "/installation" ? <Installation />
+        : path === "/skills" ? <Skills />
         : def ? <ComponentPage key={def.slug} def={def} />
         : <NotFound path={path} />}
     </Layout>

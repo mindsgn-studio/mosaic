@@ -17,6 +17,7 @@ export function Sidebar() {
       <h4>Getting started</h4>
       <Item to="/">Introduction</Item>
       <Item to="/installation">Installation</Item>
+      <Item to="/skills">Skills</Item>
       <h4>Components</h4>
       {components.map((c) => <Item key={c.slug} to={`/components/${c.slug}`}>{c.title}</Item>)}
     </nav>
