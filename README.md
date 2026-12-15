@@ -233,9 +233,15 @@ Workers Builds are:
 
 | Setting | Value |
 | --- | --- |
-| Root directory | `/` |
-| Build command | `sh scripts/build-demo.sh --all && cd website && npm ci && npm run build` |
-| Deploy command | `cd website && npx wrangler deploy` |
+| Root directory | `/website` |
+| Build command | `npm run build` (or leave it empty: `website/package.json`'s `prepare` builds on install) |
+| Deploy command | `npx wrangler deploy` |
+
+Workers Builds always runs `npm clean-install` before the deploy command, and
+`prepare` runs on `npm ci`, so a build command of `None` still produces
+`website/dist` for `wrangler deploy` to upload. Setting the build command to
+`npm run build` is clearer; if you do, you can drop the `prepare` script to
+avoid building twice.
 
 ## Module path
 

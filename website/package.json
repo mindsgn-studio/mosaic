@@ -17,7 +17,8 @@
     "e2e": "playwright test",
     "check": "npm run typecheck && npm run test && npm run build",
     "deploy": "npm run build && wrangler deploy",
-    "preview:cf": "npm run build && wrangler dev"
+    "preview:cf": "npm run build && wrangler dev",
+    "prepare": "npm run build"
   },
   "dependencies": {
     "react": "^19.2.0",
