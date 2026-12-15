@@ -4,6 +4,7 @@ import { spectralWave } from "./spectral-wave";
 import { aurora } from "./aurora";
 import { unstableOrb } from "./unstable-orb";
 import { chromeBackdrop } from "./chrome-backdrop";
+import { chromaRing } from "./chroma-ring";
 // <components:imports> (tools/new-component.mjs adds a line above this marker)
 
 /** Every component the site documents. The sidebar, the gallery, the routes and the tests are all built from this list. */
@@ -13,6 +14,7 @@ export const components: ComponentDef[] = [
   aurora,
   unstableOrb,
   chromeBackdrop,
+  chromaRing,
   // <components:list> (tools/new-component.mjs adds a line above this marker)
 ];
 
