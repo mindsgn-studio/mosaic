@@ -12,9 +12,15 @@ Components:
 - **`spectral.Wave`**, a port of reacticx's
   [Spectral Wave](https://www.reacticx.com/components/spectral-wave): a rounded
   card of sinuous, ever-moving spectral colour.
+<<<<<<< HEAD
 - **`aurora.Aurora`**, a port of reacticx's
   [Aurora](https://www.reacticx.com/components/aurora): flowing curtains of
   aurora light over a soft night sky.
+=======
+- **`unstable.Orb`**, a port of reacticx's
+  [Unstable Orb](https://www.reacticx.com/components/unstable_orb): a soft,
+  drifting orb of three hue-shiftable colours, distorted by noise.
+>>>>>>> 8d2434d78936911f8fed33af7d85e63b5544d2de
 
 ![Nebula Orb, four colours](docs/preview.png)
 
@@ -31,13 +37,21 @@ unzip mosaic.zip && cd mosaic
 go mod tidy                       # fetches MyGo v1.0.0-beta.2 and writes go.sum
 go run ./examples/nebula-orb
 go run ./examples/spectral-wave
+<<<<<<< HEAD
 go run ./examples/aurora
+=======
+go run ./examples/unstable-orb
+>>>>>>> 8d2434d78936911f8fed33af7d85e63b5544d2de
 ```
 
 You get a window with the component and a control for every prop: colour
 presets, speed, and the rest, plus pause/resume.
 
+<<<<<<< HEAD
 Run the unit tests (pure Go, no window): `go test ./nebula/orbconf/ ./spectral/waveconf/ ./aurora/auroraconf/`
+=======
+Run the unit tests (pure Go, no window): `go test ./nebula/orbconf/ ./spectral/waveconf/ ./unstable/unstableconf/`
+>>>>>>> 8d2434d78936911f8fed33af7d85e63b5544d2de
 
 ## Use it in your app
 
@@ -233,9 +247,15 @@ Workers Builds are:
 
 | Setting | Value |
 | --- | --- |
-| Root directory | `/` |
-| Build command | `sh scripts/build-demo.sh --all && cd website && npm ci && npm run build` |
-| Deploy command | `cd website && npx wrangler deploy` |
+| Root directory | `/website` |
+| Build command | `npm run build` (or leave it empty: `website/package.json`'s `prepare` builds on install) |
+| Deploy command | `npx wrangler deploy` |
+
+Workers Builds always runs `npm clean-install` before the deploy command, and
+`prepare` runs on `npm ci`, so a build command of `None` still produces
+`website/dist` for `wrangler deploy` to upload. Setting the build command to
+`npm run build` is clearer; if you do, you can drop the `prepare` script to
+avoid building twice.
 
 ## Module path
 
