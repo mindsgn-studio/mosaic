@@ -1,6 +1,7 @@
 import type { ComponentDef } from "./types";
 import { nebulaOrb } from "./nebula-orb";
 import { spectralWave } from "./spectral-wave";
+import { aurora } from "./aurora";
 import { unstableOrb } from "./unstable-orb";
 // <components:imports> (tools/new-component.mjs adds a line above this marker)
 
@@ -8,6 +9,7 @@ import { unstableOrb } from "./unstable-orb";
 export const components: ComponentDef[] = [
   nebulaOrb,
   spectralWave,
+  aurora,
   unstableOrb,
   // <components:list> (tools/new-component.mjs adds a line above this marker)
 ];

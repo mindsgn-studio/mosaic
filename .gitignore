@@ -19,4 +19,8 @@ website/public/demo/*
 .DS_Store
 .idea/
 .vscode/
+.yarn
+.pnp.cjs
+.pnp.loader.mjs
+yarn.lock
 *.swp
