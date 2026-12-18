@@ -31,6 +31,7 @@ the Go function, the props and the reacticx origin:
 | `dia-text` | `github.com/mindsgn-studio/mosaic/diatext` | `diatext.DiaText` | text revealed by a sweeping gradient band |
 | `animated-chip` | `github.com/mindsgn-studio/mosaic/animatedchip` | `animatedchip.AnimatedChip` | pill chips whose selected chip expands |
 | `animated-theme-toggle` | `github.com/mindsgn-studio/mosaic/themedtoggle` | `themedtoggle.ThemeToggle` | a sun that morphs into a crescent moon |
+| `aura-lift` | `github.com/mindsgn-studio/mosaic/auralift` | `auralift.AuraLift` | a glass card that lifts with a glowing aura |
 
 The full, current list is the `components` array in `website/src/registry/index.ts`.
 

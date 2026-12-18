@@ -54,6 +54,9 @@ Components:
 - **`themedtoggle.ThemeToggle`**, a port of reacticx's
   [Animated Theme Toggle](https://www.reacticx.com/components/animated-theme-toggle):
   a sun that morphs into a crescent moon when clicked.
+- **`auralift.AuraLift`**, a port of reacticx's
+  [Aura Lift](https://www.reacticx.com/components/aura-lift): a glass card
+  that lifts with a soft glowing aura when clicked.
 
 ![Nebula Orb, four colours](docs/preview.png)
 
@@ -84,6 +87,7 @@ go run ./examples/curved-marquee
 go run ./examples/dia-text
 go run ./examples/animated-chip
 go run ./examples/animated-theme-toggle
+go run ./examples/aura-lift
 ```
 
 You get a window with the component and a control for every prop: colour
