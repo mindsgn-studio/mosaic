@@ -24,6 +24,9 @@ Components:
 - **`sirios27.SiriIOS27`**, a port of reacticx's
   [Siri iOS 27](https://www.reacticx.com/components/siri-ios-27): glowing strands
   of rainbow or custom colour waving in a dark scene.
+- **`appleintelligence.AppleIntelligence`**, a port of reacticx's
+  [Apple Intelligence](https://www.reacticx.com/components/apple-intelligence):
+  a glowing glass panel with a wavy distortion and noise-roughened colour border.
 
 ![Nebula Orb, four colours](docs/preview.png)
 
@@ -44,6 +47,7 @@ go run ./examples/aurora
 go run ./examples/unstable-orb
 go run ./examples/metal
 go run ./examples/siri-ios-27
+go run ./examples/apple-intelligence
 ```
 
 You get a window with the component and a control for every prop: colour
