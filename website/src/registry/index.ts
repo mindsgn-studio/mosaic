@@ -22,6 +22,7 @@ import { animatedText } from "./animated-text";
 import { circularText } from "./circular-text";
 import { curvedMarquee } from "./curved-marquee";
 import { diaText } from "./dia-text";
+import { animatedChip } from "./animated-chip";
 // <components:imports> (tools/new-component.mjs adds a line above this marker)
 
 /** Every component the site documents. The sidebar, the gallery, the routes and the tests are all built from this list. */
@@ -49,6 +50,7 @@ export const components: ComponentDef[] = [
   circularText,
   curvedMarquee,
   diaText,
+  animatedChip,
   // <components:list> (tools/new-component.mjs adds a line above this marker)
 ];
 

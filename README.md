@@ -48,6 +48,9 @@ Components:
 - **`diatext.DiaText`**, a port of reacticx's
   [Dia Text](https://www.reacticx.com/components/dia-text): text revealed by a
   coloured gradient band sweeping across it.
+- **`animatedchip.AnimatedChip`**, a port of reacticx's
+  [Animated Chip](https://www.reacticx.com/components/animated-chip): a row of
+  chips whose selected chip expands to show its label.
 
 ![Nebula Orb, four colours](docs/preview.png)
 
@@ -76,6 +79,7 @@ go run ./examples/animated-text
 go run ./examples/circular-text
 go run ./examples/curved-marquee
 go run ./examples/dia-text
+go run ./examples/animated-chip
 ```
 
 You get a window with the component and a control for every prop: colour

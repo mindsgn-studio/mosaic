@@ -29,6 +29,7 @@ the Go function, the props and the reacticx origin:
 | `circular-text` | `github.com/mindsgn-studio/mosaic/circulartext` | `circulartext.CircularText` | text set around a turning circle |
 | `curved-marquee` | `github.com/mindsgn-studio/mosaic/curvedmarquee` | `curvedmarquee.CurvedMarquee` | text scrolling along a curved path |
 | `dia-text` | `github.com/mindsgn-studio/mosaic/diatext` | `diatext.DiaText` | text revealed by a sweeping gradient band |
+| `animated-chip` | `github.com/mindsgn-studio/mosaic/animatedchip` | `animatedchip.AnimatedChip` | pill chips whose selected chip expands |
 
 The full, current list is the `components` array in `website/src/registry/index.ts`.
 
