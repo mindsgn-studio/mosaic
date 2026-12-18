@@ -20,6 +20,7 @@ the Go function, the props and the reacticx origin:
 | `nebula-orb` | `github.com/mindsgn-studio/mosaic/nebula` | `nebula.Orb` | a sphere of swirling nebula colour |
 | `spectral-wave` | `github.com/mindsgn-studio/mosaic/spectral` | `spectral.Wave` | a rounded card of moving spectral colour |
 | `metal` | `github.com/mindsgn-studio/mosaic/metal` | `metal.Metal` | a rounded metallic border around content |
+| `siri-ios-27` | `github.com/mindsgn-studio/mosaic/sirios27` | `sirios27.SiriIOS27` | glowing strands of colour waving in the dark |
 
 The full, current list is the `components` array in `website/src/registry/index.ts`.
 

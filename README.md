@@ -21,6 +21,9 @@ Components:
 - **`metal.Metal`**, a port of reacticx's
   [Metal](https://www.reacticx.com/components/metal): a rounded metallic border
   with banded colour, bevel shading and an orbiting specular highlight.
+- **`sirios27.SiriIOS27`**, a port of reacticx's
+  [Siri iOS 27](https://www.reacticx.com/components/siri-ios-27): glowing strands
+  of rainbow or custom colour waving in a dark scene.
 
 ![Nebula Orb, four colours](docs/preview.png)
 
@@ -40,6 +43,7 @@ go run ./examples/spectral-wave
 go run ./examples/aurora
 go run ./examples/unstable-orb
 go run ./examples/metal
+go run ./examples/siri-ios-27
 ```
 
 You get a window with the component and a control for every prop: colour
