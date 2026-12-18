@@ -45,6 +45,9 @@ Components:
 - **`curvedmarquee.CurvedMarquee`**, a port of reacticx's
   [Curved Marquee](https://www.reacticx.com/components/curved-marquee): text that
   scrolls along a curved path.
+- **`diatext.DiaText`**, a port of reacticx's
+  [Dia Text](https://www.reacticx.com/components/dia-text): text revealed by a
+  coloured gradient band sweeping across it.
 
 ![Nebula Orb, four colours](docs/preview.png)
 
@@ -72,6 +75,7 @@ go run ./examples/wave-scrawler
 go run ./examples/animated-text
 go run ./examples/circular-text
 go run ./examples/curved-marquee
+go run ./examples/dia-text
 ```
 
 You get a window with the component and a control for every prop: colour

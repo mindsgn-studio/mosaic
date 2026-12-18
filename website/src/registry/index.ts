@@ -21,6 +21,7 @@ import { waveScrawler } from "./wave-scrawler";
 import { animatedText } from "./animated-text";
 import { circularText } from "./circular-text";
 import { curvedMarquee } from "./curved-marquee";
+import { diaText } from "./dia-text";
 // <components:imports> (tools/new-component.mjs adds a line above this marker)
 
 /** Every component the site documents. The sidebar, the gallery, the routes and the tests are all built from this list. */
@@ -47,6 +48,7 @@ export const components: ComponentDef[] = [
   animatedText,
   circularText,
   curvedMarquee,
+  diaText,
   // <components:list> (tools/new-component.mjs adds a line above this marker)
 ];
 
