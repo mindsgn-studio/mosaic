@@ -35,6 +35,7 @@ the Go function, the props and the reacticx origin:
 | `border-beam` | `github.com/mindsgn-studio/mosaic/borderbeam` | `borderbeam.BorderBeam` | a beam travelling around a rounded border |
 | `circular-status-bar-iphone-duo` | `github.com/mindsgn-studio/mosaic/statusduo` | `statusduo.StatusDuo` | status-bar glyphs that morph into a ring |
 | `elastic-slider` | `github.com/mindsgn-studio/mosaic/elasticslider` | `elasticslider.ElasticSlider` | a slider that stretches past its ends |
+| `flexi-button` | `github.com/mindsgn-studio/mosaic/flexibutton` | `flexibutton.FlexiButton` | a pill that expands from a bell into a label |
 
 The full, current list is the `components` array in `website/src/registry/index.ts`.
 

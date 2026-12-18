@@ -28,6 +28,7 @@ import { auraLift } from "./aura-lift";
 import { borderBeam } from "./border-beam";
 import { circularStatusBarIphoneDuo } from "./circular-status-bar-iphone-duo";
 import { elasticSlider } from "./elastic-slider";
+import { flexiButton } from "./flexi-button";
 // <components:imports> (tools/new-component.mjs adds a line above this marker)
 
 /** Every component the site documents. The sidebar, the gallery, the routes and the tests are all built from this list. */
@@ -61,6 +62,7 @@ export const components: ComponentDef[] = [
   borderBeam,
   circularStatusBarIphoneDuo,
   elasticSlider,
+  flexiButton,
   // <components:list> (tools/new-component.mjs adds a line above this marker)
 ];
 
