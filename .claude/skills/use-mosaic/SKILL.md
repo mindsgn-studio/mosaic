@@ -26,6 +26,7 @@ the Go function, the props and the reacticx origin:
 | `skia-ripple` | `github.com/mindsgn-studio/mosaic/skiaripple` | `skiaripple.SkiaRipple` | an image that ripples when tapped |
 | `wave-scrawler` | `github.com/mindsgn-studio/mosaic/wavescrawler` | `wavescrawler.WaveScrawler` | an image carousel that sweeps through a curling wave |
 | `animated-text` | `github.com/mindsgn-studio/mosaic/animatedtext` | `animatedtext.AnimatedText` | text whose characters stagger in and out |
+| `circular-text` | `github.com/mindsgn-studio/mosaic/circulartext` | `circulartext.CircularText` | text set around a turning circle |
 
 The full, current list is the `components` array in `website/src/registry/index.ts`.
 

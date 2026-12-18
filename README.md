@@ -39,6 +39,9 @@ Components:
 - **`animatedtext.AnimatedText`**, a port of reacticx's
   [Animated Text](https://www.reacticx.com/components/animated-text): text whose
   characters stagger in and out with a spring, a fade and a soft blur.
+- **`circulartext.CircularText`**, a port of reacticx's
+  [Circular Text](https://www.reacticx.com/components/circular-text): text set
+  around a circle that turns, with press effects.
 
 ![Nebula Orb, four colours](docs/preview.png)
 
@@ -64,6 +67,7 @@ go run ./examples/shockwave
 go run ./examples/skia-ripple
 go run ./examples/wave-scrawler
 go run ./examples/animated-text
+go run ./examples/circular-text
 ```
 
 You get a window with the component and a control for every prop: colour
