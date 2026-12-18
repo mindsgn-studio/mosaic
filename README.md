@@ -42,6 +42,9 @@ Components:
 - **`circulartext.CircularText`**, a port of reacticx's
   [Circular Text](https://www.reacticx.com/components/circular-text): text set
   around a circle that turns, with press effects.
+- **`curvedmarquee.CurvedMarquee`**, a port of reacticx's
+  [Curved Marquee](https://www.reacticx.com/components/curved-marquee): text that
+  scrolls along a curved path.
 
 ![Nebula Orb, four colours](docs/preview.png)
 
@@ -68,6 +71,7 @@ go run ./examples/skia-ripple
 go run ./examples/wave-scrawler
 go run ./examples/animated-text
 go run ./examples/circular-text
+go run ./examples/curved-marquee
 ```
 
 You get a window with the component and a control for every prop: colour
