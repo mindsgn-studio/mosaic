@@ -27,6 +27,9 @@ Components:
 - **`appleintelligence.AppleIntelligence`**, a port of reacticx's
   [Apple Intelligence](https://www.reacticx.com/components/apple-intelligence):
   a glowing glass panel with a wavy distortion and noise-roughened colour border.
+- **`shockwave.Shockwave`**, a port of reacticx's
+  [Shockwave](https://www.reacticx.com/components/shockwave): an image transition
+  through an expanding ring of lensing and colour separation.
 
 ![Nebula Orb, four colours](docs/preview.png)
 
@@ -48,6 +51,7 @@ go run ./examples/unstable-orb
 go run ./examples/metal
 go run ./examples/siri-ios-27
 go run ./examples/apple-intelligence
+go run ./examples/shockwave
 ```
 
 You get a window with the component and a control for every prop: colour

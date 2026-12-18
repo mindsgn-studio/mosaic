@@ -22,6 +22,7 @@ the Go function, the props and the reacticx origin:
 | `metal` | `github.com/mindsgn-studio/mosaic/metal` | `metal.Metal` | a rounded metallic border around content |
 | `siri-ios-27` | `github.com/mindsgn-studio/mosaic/sirios27` | `sirios27.SiriIOS27` | glowing strands of colour waving in the dark |
 | `apple-intelligence` | `github.com/mindsgn-studio/mosaic/appleintelligence` | `appleintelligence.AppleIntelligence` | a glowing glass panel with a wavy colour border |
+| `shockwave` | `github.com/mindsgn-studio/mosaic/shockwave` | `shockwave.Shockwave` | an image transition through a lensing shockwave ring |
 
 The full, current list is the `components` array in `website/src/registry/index.ts`.
 
