@@ -36,6 +36,7 @@ the Go function, the props and the reacticx origin:
 | `circular-status-bar-iphone-duo` | `github.com/mindsgn-studio/mosaic/statusduo` | `statusduo.StatusDuo` | status-bar glyphs that morph into a ring |
 | `elastic-slider` | `github.com/mindsgn-studio/mosaic/elasticslider` | `elasticslider.ElasticSlider` | a slider that stretches past its ends |
 | `flexi-button` | `github.com/mindsgn-studio/mosaic/flexibutton` | `flexibutton.FlexiButton` | a pill that expands from a bell into a label |
+| `gooey-switch` | `github.com/mindsgn-studio/mosaic/gooeyswitch` | `gooeyswitch.GooeySwitch` | a switch with a stretching blob and bridge |
 
 The full, current list is the `components` array in `website/src/registry/index.ts`.
 

@@ -29,6 +29,7 @@ import { borderBeam } from "./border-beam";
 import { circularStatusBarIphoneDuo } from "./circular-status-bar-iphone-duo";
 import { elasticSlider } from "./elastic-slider";
 import { flexiButton } from "./flexi-button";
+import { gooeySwitch } from "./gooey-switch";
 // <components:imports> (tools/new-component.mjs adds a line above this marker)
 
 /** Every component the site documents. The sidebar, the gallery, the routes and the tests are all built from this list. */
@@ -63,6 +64,7 @@ export const components: ComponentDef[] = [
   circularStatusBarIphoneDuo,
   elasticSlider,
   flexiButton,
+  gooeySwitch,
   // <components:list> (tools/new-component.mjs adds a line above this marker)
 ];
 

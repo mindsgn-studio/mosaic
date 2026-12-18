@@ -69,6 +69,9 @@ Components:
 - **`flexibutton.FlexiButton`**, a port of reacticx's
   [Flexi Button](https://www.reacticx.com/components/flexi-button): a compact
   pill that expands from a bell into a labelled button.
+- **`gooeyswitch.GooeySwitch`**, a port of reacticx's
+  [Gooey Switch](https://www.reacticx.com/components/gooey-switch): a switch
+  whose blob stretches between two side blobs joined by a bridge.
 
 ![Nebula Orb, four colours](docs/preview.png)
 
@@ -104,6 +107,7 @@ go run ./examples/border-beam
 go run ./examples/circular-status-bar-iphone-duo
 go run ./examples/elastic-slider
 go run ./examples/flexi-button
+go run ./examples/gooey-switch
 ```
 
 You get a window with the component and a control for every prop: colour
