@@ -57,6 +57,9 @@ Components:
 - **`auralift.AuraLift`**, a port of reacticx's
   [Aura Lift](https://www.reacticx.com/components/aura-lift): a glass card
   that lifts with a soft glowing aura when clicked.
+- **`borderbeam.BorderBeam`**, a port of reacticx's
+  [Border Beam](https://www.reacticx.com/components/border-beam): a beam of
+  colour travelling around a card's rounded border.
 
 ![Nebula Orb, four colours](docs/preview.png)
 
@@ -88,6 +91,7 @@ go run ./examples/dia-text
 go run ./examples/animated-chip
 go run ./examples/animated-theme-toggle
 go run ./examples/aura-lift
+go run ./examples/border-beam
 ```
 
 You get a window with the component and a control for every prop: colour

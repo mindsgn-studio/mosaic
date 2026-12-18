@@ -25,6 +25,7 @@ import { diaText } from "./dia-text";
 import { animatedChip } from "./animated-chip";
 import { animatedThemeToggle } from "./animated-theme-toggle";
 import { auraLift } from "./aura-lift";
+import { borderBeam } from "./border-beam";
 // <components:imports> (tools/new-component.mjs adds a line above this marker)
 
 /** Every component the site documents. The sidebar, the gallery, the routes and the tests are all built from this list. */
@@ -55,6 +56,7 @@ export const components: ComponentDef[] = [
   animatedChip,
   animatedThemeToggle,
   auraLift,
+  borderBeam,
   // <components:list> (tools/new-component.mjs adds a line above this marker)
 ];
 

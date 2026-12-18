@@ -32,6 +32,7 @@ the Go function, the props and the reacticx origin:
 | `animated-chip` | `github.com/mindsgn-studio/mosaic/animatedchip` | `animatedchip.AnimatedChip` | pill chips whose selected chip expands |
 | `animated-theme-toggle` | `github.com/mindsgn-studio/mosaic/themedtoggle` | `themedtoggle.ThemeToggle` | a sun that morphs into a crescent moon |
 | `aura-lift` | `github.com/mindsgn-studio/mosaic/auralift` | `auralift.AuraLift` | a glass card that lifts with a glowing aura |
+| `border-beam` | `github.com/mindsgn-studio/mosaic/borderbeam` | `borderbeam.BorderBeam` | a beam travelling around a rounded border |
 
 The full, current list is the `components` array in `website/src/registry/index.ts`.
 
