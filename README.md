@@ -51,6 +51,9 @@ Components:
 - **`animatedchip.AnimatedChip`**, a port of reacticx's
   [Animated Chip](https://www.reacticx.com/components/animated-chip): a row of
   chips whose selected chip expands to show its label.
+- **`themedtoggle.ThemeToggle`**, a port of reacticx's
+  [Animated Theme Toggle](https://www.reacticx.com/components/animated-theme-toggle):
+  a sun that morphs into a crescent moon when clicked.
 
 ![Nebula Orb, four colours](docs/preview.png)
 
@@ -80,6 +83,7 @@ go run ./examples/circular-text
 go run ./examples/curved-marquee
 go run ./examples/dia-text
 go run ./examples/animated-chip
+go run ./examples/animated-theme-toggle
 ```
 
 You get a window with the component and a control for every prop: colour
