@@ -37,6 +37,7 @@ the Go function, the props and the reacticx origin:
 | `elastic-slider` | `github.com/mindsgn-studio/mosaic/elasticslider` | `elasticslider.ElasticSlider` | a slider that stretches past its ends |
 | `flexi-button` | `github.com/mindsgn-studio/mosaic/flexibutton` | `flexibutton.FlexiButton` | a pill that expands from a bell into a label |
 | `gooey-switch` | `github.com/mindsgn-studio/mosaic/gooeyswitch` | `gooeyswitch.GooeySwitch` | a switch with a stretching blob and bridge |
+| `hamburger` | `github.com/mindsgn-studio/mosaic/hamburger` | `hamburger.Hamburger` | three bars that fold into a cross |
 
 The full, current list is the `components` array in `website/src/registry/index.ts`.
 

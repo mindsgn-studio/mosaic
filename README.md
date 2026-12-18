@@ -72,6 +72,9 @@ Components:
 - **`gooeyswitch.GooeySwitch`**, a port of reacticx's
   [Gooey Switch](https://www.reacticx.com/components/gooey-switch): a switch
   whose blob stretches between two side blobs joined by a bridge.
+- **`hamburger.Hamburger`**, a port of reacticx's
+  [Hamburger](https://www.reacticx.com/components/hamburger): three bars that
+  fold into a cross as progress goes from 0 to 1.
 
 ![Nebula Orb, four colours](docs/preview.png)
 
@@ -108,6 +111,7 @@ go run ./examples/circular-status-bar-iphone-duo
 go run ./examples/elastic-slider
 go run ./examples/flexi-button
 go run ./examples/gooey-switch
+go run ./examples/hamburger
 ```
 
 You get a window with the component and a control for every prop: colour
