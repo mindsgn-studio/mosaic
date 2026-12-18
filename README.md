@@ -33,6 +33,9 @@ Components:
 - **`skiaripple.SkiaRipple`**, a port of reacticx's
   [Skia Ripple](https://www.reacticx.com/components/skia-ripple): a tap sends a
   damped ripple through an image.
+- **`wavescrawler.WaveScrawler`**, a port of reacticx's
+  [Wave Scrawler](https://www.reacticx.com/components/wave-scrawler): an image
+  carousel that sweeps through a curling wave displacement.
 
 ![Nebula Orb, four colours](docs/preview.png)
 
@@ -56,6 +59,7 @@ go run ./examples/siri-ios-27
 go run ./examples/apple-intelligence
 go run ./examples/shockwave
 go run ./examples/skia-ripple
+go run ./examples/wave-scrawler
 ```
 
 You get a window with the component and a control for every prop: colour

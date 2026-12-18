@@ -24,6 +24,7 @@ the Go function, the props and the reacticx origin:
 | `apple-intelligence` | `github.com/mindsgn-studio/mosaic/appleintelligence` | `appleintelligence.AppleIntelligence` | a glowing glass panel with a wavy colour border |
 | `shockwave` | `github.com/mindsgn-studio/mosaic/shockwave` | `shockwave.Shockwave` | an image transition through a lensing shockwave ring |
 | `skia-ripple` | `github.com/mindsgn-studio/mosaic/skiaripple` | `skiaripple.SkiaRipple` | an image that ripples when tapped |
+| `wave-scrawler` | `github.com/mindsgn-studio/mosaic/wavescrawler` | `wavescrawler.WaveScrawler` | an image carousel that sweeps through a curling wave |
 
 The full, current list is the `components` array in `website/src/registry/index.ts`.
 
