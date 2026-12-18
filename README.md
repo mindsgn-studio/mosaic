@@ -30,6 +30,9 @@ Components:
 - **`shockwave.Shockwave`**, a port of reacticx's
   [Shockwave](https://www.reacticx.com/components/shockwave): an image transition
   through an expanding ring of lensing and colour separation.
+- **`skiaripple.SkiaRipple`**, a port of reacticx's
+  [Skia Ripple](https://www.reacticx.com/components/skia-ripple): a tap sends a
+  damped ripple through an image.
 
 ![Nebula Orb, four colours](docs/preview.png)
 
@@ -52,6 +55,7 @@ go run ./examples/metal
 go run ./examples/siri-ios-27
 go run ./examples/apple-intelligence
 go run ./examples/shockwave
+go run ./examples/skia-ripple
 ```
 
 You get a window with the component and a control for every prop: colour

@@ -16,6 +16,7 @@ import { metal } from "./metal";
 import { siriIos27 } from "./siri-ios-27";
 import { appleIntelligence } from "./apple-intelligence";
 import { shockwave } from "./shockwave";
+import { skiaRipple } from "./skia-ripple";
 // <components:imports> (tools/new-component.mjs adds a line above this marker)
 
 /** Every component the site documents. The sidebar, the gallery, the routes and the tests are all built from this list. */
@@ -37,6 +38,7 @@ export const components: ComponentDef[] = [
   siriIos27,
   appleIntelligence,
   shockwave,
+  skiaRipple,
   // <components:list> (tools/new-component.mjs adds a line above this marker)
 ];
 
