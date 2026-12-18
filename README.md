@@ -60,6 +60,9 @@ Components:
 - **`borderbeam.BorderBeam`**, a port of reacticx's
   [Border Beam](https://www.reacticx.com/components/border-beam): a beam of
   colour travelling around a card's rounded border.
+- **`statusduo.StatusDuo`**, a port of reacticx's
+  [Circular Status Bar iPhone Duo](https://www.reacticx.com/components/circular-status-bar-iphone-duo):
+  status-bar glyphs that morph into a circular arc and back.
 
 ![Nebula Orb, four colours](docs/preview.png)
 
@@ -92,6 +95,7 @@ go run ./examples/animated-chip
 go run ./examples/animated-theme-toggle
 go run ./examples/aura-lift
 go run ./examples/border-beam
+go run ./examples/circular-status-bar-iphone-duo
 ```
 
 You get a window with the component and a control for every prop: colour

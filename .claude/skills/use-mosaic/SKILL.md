@@ -33,6 +33,7 @@ the Go function, the props and the reacticx origin:
 | `animated-theme-toggle` | `github.com/mindsgn-studio/mosaic/themedtoggle` | `themedtoggle.ThemeToggle` | a sun that morphs into a crescent moon |
 | `aura-lift` | `github.com/mindsgn-studio/mosaic/auralift` | `auralift.AuraLift` | a glass card that lifts with a glowing aura |
 | `border-beam` | `github.com/mindsgn-studio/mosaic/borderbeam` | `borderbeam.BorderBeam` | a beam travelling around a rounded border |
+| `circular-status-bar-iphone-duo` | `github.com/mindsgn-studio/mosaic/statusduo` | `statusduo.StatusDuo` | status-bar glyphs that morph into a ring |
 
 The full, current list is the `components` array in `website/src/registry/index.ts`.
 
