@@ -10,6 +10,10 @@ Skills are short, step-by-step procedures for the jobs you repeat in this reposi
 | `deploy-website` | You are deploying the docs to Cloudflare, setting up CI, or rolling back | [`.claude/skills/deploy-website/SKILL.md`](.claude/skills/deploy-website/SKILL.md) |
 | `verify-changes` | You are about to say a change is done | [`.claude/skills/verify-changes/SKILL.md`](.claude/skills/verify-changes/SKILL.md) |
 
+## Component catalogue
+
+The full list of built components, with their packages and functions, is the `components` array in `website/src/registry/index.ts` and the component list in [`README.md`](README.md). The `use-mosaic` skill keeps a short table too.
+
 ## The path of a new component
 
 ```

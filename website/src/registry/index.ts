@@ -12,6 +12,7 @@ import { meshGradient } from "./mesh-gradient";
 import { activityHeatmap } from "./activity-heatmap";
 import { voiceRecorder } from "./voice-recorder";
 import { rangeLens } from "./range-lens";
+import { metal } from "./metal";
 // <components:imports> (tools/new-component.mjs adds a line above this marker)
 
 /** Every component the site documents. The sidebar, the gallery, the routes and the tests are all built from this list. */
@@ -29,6 +30,7 @@ export const components: ComponentDef[] = [
   activityHeatmap,
   voiceRecorder,
   rangeLens,
+  metal,
   // <components:list> (tools/new-component.mjs adds a line above this marker)
 ];
 

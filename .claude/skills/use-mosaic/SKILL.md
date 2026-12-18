@@ -19,6 +19,9 @@ the Go function, the props and the reacticx origin:
 | --- | --- | --- | --- |
 | `nebula-orb` | `github.com/mindsgn-studio/mosaic/nebula` | `nebula.Orb` | a sphere of swirling nebula colour |
 | `spectral-wave` | `github.com/mindsgn-studio/mosaic/spectral` | `spectral.Wave` | a rounded card of moving spectral colour |
+| `metal` | `github.com/mindsgn-studio/mosaic/metal` | `metal.Metal` | a rounded metallic border around content |
+
+The full, current list is the `components` array in `website/src/registry/index.ts`.
 
 Each package also has a `XFunc` (e.g. `nebula.OrbFunc`) that takes `func() Props` instead of
 `Props`. Read the package's doc comment (`go doc ./spectral`) and its `<x>conf` package for
