@@ -34,6 +34,7 @@ the Go function, the props and the reacticx origin:
 | `aura-lift` | `github.com/mindsgn-studio/mosaic/auralift` | `auralift.AuraLift` | a glass card that lifts with a glowing aura |
 | `border-beam` | `github.com/mindsgn-studio/mosaic/borderbeam` | `borderbeam.BorderBeam` | a beam travelling around a rounded border |
 | `circular-status-bar-iphone-duo` | `github.com/mindsgn-studio/mosaic/statusduo` | `statusduo.StatusDuo` | status-bar glyphs that morph into a ring |
+| `elastic-slider` | `github.com/mindsgn-studio/mosaic/elasticslider` | `elasticslider.ElasticSlider` | a slider that stretches past its ends |
 
 The full, current list is the `components` array in `website/src/registry/index.ts`.
 

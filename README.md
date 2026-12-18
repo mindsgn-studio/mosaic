@@ -63,6 +63,9 @@ Components:
 - **`statusduo.StatusDuo`**, a port of reacticx's
   [Circular Status Bar iPhone Duo](https://www.reacticx.com/components/circular-status-bar-iphone-duo):
   status-bar glyphs that morph into a circular arc and back.
+- **`elasticslider.ElasticSlider`**, a port of reacticx's
+  [Elastic Slider](https://www.reacticx.com/components/elastic-slider): a
+  slider that stretches past its ends and springs back.
 
 ![Nebula Orb, four colours](docs/preview.png)
 
@@ -96,6 +99,7 @@ go run ./examples/animated-theme-toggle
 go run ./examples/aura-lift
 go run ./examples/border-beam
 go run ./examples/circular-status-bar-iphone-duo
+go run ./examples/elastic-slider
 ```
 
 You get a window with the component and a control for every prop: colour
