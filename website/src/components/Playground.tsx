@@ -29,6 +29,27 @@ function Control({ p, values, set }: { p: PropDef; values: PropValues; set: (key
       </div>
     );
   }
+  if (p.kind === "text") {
+    if (p.options) {
+      return (
+        <div className="ctl">
+          <label htmlFor={id}>{p.label}</label>
+          <select id={id} data-testid={`control-${p.key}`} value={String(v)} onChange={(e) => set(p.key, e.target.value)}>
+            {p.options.map((o) => <option key={o} value={o}>{o}</option>)}
+          </select>
+        </div>
+      );
+    }
+    return (
+      <div className="ctl">
+        <label htmlFor={id}>{p.label}</label>
+        <input
+          id={id} type="text" data-testid={`control-${p.key}`} value={String(v)}
+          placeholder={p.placeholder} onChange={(e) => set(p.key, e.target.value)}
+        />
+      </div>
+    );
+  }
   const auto = Boolean(p.optional) && v === "";
   return (
     <div className="ctl">

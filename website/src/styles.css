@@ -64,6 +64,7 @@ th{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute
 .sw{width:26px;height:26px;border-radius:50%;border:2px solid var(--border);cursor:pointer;padding:0}
 .sw:hover{border-color:var(--fg)}
 .ctl input[type=color]{width:34px;height:28px;padding:0;border:1px solid var(--border);border-radius:6px;background:none}
+.ctl input[type=text],.ctl select{width:100%;margin-top:4px;padding:6px 8px;border:1px solid var(--border);border-radius:6px;background:var(--bg);color:var(--fg);font:inherit;font-size:14px}
 .tab.reset{border-radius:8px;border-bottom:1px solid var(--border)}
 @media (max-width:820px){
   .layout{grid-template-columns:1fr}

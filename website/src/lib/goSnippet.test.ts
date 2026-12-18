@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import { formatNumber, goImport, goSnippet } from "./goSnippet";
 import { defaultValues } from "./props";
 import { nebulaOrb } from "../registry/nebula-orb";
+import { animatedText } from "../registry/animated-text";
 
 describe("formatNumber", () => {
   it("drops trailing zeros and float noise", () => {
@@ -25,6 +26,10 @@ describe("goSnippet", () => {
   it("sets a highlight colour only once it is not auto", () => {
     expect(goSnippet(nebulaOrb, { ...defaultValues(nebulaOrb), highlightColor: "#ffffff" })).toContain('p.HighlightColor = "#ffffff"');
     expect(goSnippet(nebulaOrb, defaultValues(nebulaOrb))).not.toContain("HighlightColor");
+  });
+  it("quotes text props as Go string literals", () => {
+    const v = { ...defaultValues(animatedText), text: 'Say "hi"\\n' };
+    expect(goSnippet(animatedText, v)).toContain('p.Text = "Say \\"hi\\"\\\\n"');
   });
 });
 

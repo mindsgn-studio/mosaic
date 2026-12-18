@@ -38,7 +38,15 @@ export interface BooleanProp extends PropBase {
   default: boolean;
 }
 
-export type PropDef = NumberProp | ColorProp | BooleanProp;
+export interface TextProp extends PropBase {
+  kind: "text";
+  default: string;
+  /** When set, the playground offers a select with these values and Normalize falls back to the default for anything else. */
+  options?: string[];
+  placeholder?: string;
+}
+
+export type PropDef = NumberProp | ColorProp | BooleanProp | TextProp;
 
 export interface PreviewProps {
   /** Already normalized: every value is inside its range. */

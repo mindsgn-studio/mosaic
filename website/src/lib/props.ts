@@ -22,6 +22,11 @@ function normalizeOne(p: PropDef, v: PropValue | undefined): PropValue {
     }
     case "boolean":
       return v === undefined ? p.default : Boolean(v);
+    case "text": {
+      const s = typeof v === "string" ? v : p.default;
+      if (p.options && !p.options.includes(s)) return p.default;
+      return s;
+    }
   }
 }
 

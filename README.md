@@ -36,6 +36,9 @@ Components:
 - **`wavescrawler.WaveScrawler`**, a port of reacticx's
   [Wave Scrawler](https://www.reacticx.com/components/wave-scrawler): an image
   carousel that sweeps through a curling wave displacement.
+- **`animatedtext.AnimatedText`**, a port of reacticx's
+  [Animated Text](https://www.reacticx.com/components/animated-text): text whose
+  characters stagger in and out with a spring, a fade and a soft blur.
 
 ![Nebula Orb, four colours](docs/preview.png)
 
@@ -60,6 +63,7 @@ go run ./examples/apple-intelligence
 go run ./examples/shockwave
 go run ./examples/skia-ripple
 go run ./examples/wave-scrawler
+go run ./examples/animated-text
 ```
 
 You get a window with the component and a control for every prop: colour

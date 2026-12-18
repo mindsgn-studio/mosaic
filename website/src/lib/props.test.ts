@@ -8,12 +8,14 @@ const props: PropDef[] = [
   { key: "color", goField: "Color", kind: "color", label: "Color", description: "", default: "#1a73f2" },
   { key: "hl", goField: "HighlightColor", kind: "color", optional: true, label: "Highlight", description: "", default: "" },
   { key: "paused", goField: "Paused", kind: "boolean", label: "Paused", description: "", default: false },
+  { key: "text", goField: "Text", kind: "text", label: "Text", description: "", default: "Hello" },
+  { key: "effect", goField: "Effect", kind: "text", label: "Effect", description: "", default: "speedUp", options: ["speedUp", "slowDown"] },
 ];
 const def = { props };
 
 describe("defaultValues", () => {
   it("is every prop's default", () => {
-    expect(defaultValues(def)).toEqual({ size: 200, speed: 1, color: "#1a73f2", hl: "", paused: false });
+    expect(defaultValues(def)).toEqual({ size: 200, speed: 1, color: "#1a73f2", hl: "", paused: false, text: "Hello", effect: "speedUp" });
   });
 });
 
@@ -33,6 +35,12 @@ describe("normalizeValues", () => {
   it("keeps an optional colour unset, and drops a bad one to unset", () => {
     expect(normalizeValues(def, { hl: "" }).hl).toBe("");
     expect(normalizeValues(def, { hl: "bad!" }).hl).toBe("");
+  });
+  it("keeps text, falls back for a non-string, and enforces options", () => {
+    expect(normalizeValues(def, { text: "Hi there" }).text).toBe("Hi there");
+    expect(normalizeValues(def, { text: 42 }).text).toBe("Hello");
+    expect(normalizeValues(def, { effect: "slowDown" }).effect).toBe("slowDown");
+    expect(normalizeValues(def, { effect: "nope" }).effect).toBe("speedUp");
   });
   it("fills in what is missing", () => {
     expect(normalizeValues(def, {})).toEqual(defaultValues(def));

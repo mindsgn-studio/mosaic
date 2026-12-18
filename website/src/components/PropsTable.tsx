@@ -3,7 +3,7 @@ import type { PropDef } from "../registry/types";
 
 function defaultText(p: PropDef): string {
   if (p.kind === "number") return formatNumber(p.default);
-  if (p.kind === "color") return `"${p.default}"`;
+  if (p.kind === "color" || p.kind === "text") return JSON.stringify(p.default);
   return String(p.default);
 }
 
@@ -22,7 +22,7 @@ export function PropsTable({ props }: { props: PropDef[] }) {
           {props.map((p) => (
             <tr key={p.key}>
               <td><code>{p.goField}</code></td>
-              <td><code>{p.kind === "number" ? p.goType : p.kind === "color" ? "string" : "bool"}</code></td>
+              <td><code>{p.kind === "number" ? p.goType : p.kind === "color" || p.kind === "text" ? "string" : "bool"}</code></td>
               <td><code>{defaultText(p)}</code></td>
               <td>
                 {p.description}

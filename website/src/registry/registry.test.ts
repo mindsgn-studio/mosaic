@@ -82,14 +82,14 @@ describe.each(components.map((c): [string, ComponentDef] => [c.slug, c]))("compo
 
     it("has the same Go types", () => {
       for (const p of def.props) {
-        const want = p.kind === "number" ? p.goType : p.kind === "color" ? "string" : "bool";
+        const want = p.kind === "number" ? p.goType : p.kind === "color" || p.kind === "text" ? "string" : "bool";
         expect(fields.find((f) => f.name === p.goField)?.type).toBe(want);
       }
     });
 
     it("has the same defaults (a field Defaults() leaves out is zero)", () => {
       for (const p of def.props) {
-        const zero = p.kind === "number" ? 0 : p.kind === "color" ? "" : false;
+        const zero = p.kind === "number" ? 0 : p.kind === "color" || p.kind === "text" ? "" : false;
         expect(defaults[p.goField] ?? zero, p.goField).toBe(p.default);
       }
     });
